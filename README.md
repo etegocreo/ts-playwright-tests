@@ -1,5 +1,7 @@
 # ts-playwright-tests
 
+[![Tests](https://github.com/etegocreo/ts-playwright-tests/actions/workflows/tests.yml/badge.svg)](https://github.com/etegocreo/ts-playwright-tests/actions/workflows/tests.yml)
+
 Навчальний проєкт автоматизованого тестування «під ключ»: UI-тести (перевірка сайту в браузері) та API-тести (перевірка сервера напряму) на TypeScript + Playwright, зі звітами Allure та автоматичним запуском у GitHub Actions.
 
 ## Що використано
