@@ -1,0 +1,24 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Allure — звіти й «сирі» результати тестів
+/allure-results/
+/allure-report/
+/.allure/
+
+# Секрети — НІКОЛИ не потрапляють у git
+.env
+.env.*
+*.pem
+*.key
+
+# Службові файли операційної системи та редакторів
+.DS_Store
+.idea/
+.vscode/

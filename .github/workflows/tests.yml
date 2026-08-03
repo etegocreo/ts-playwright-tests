@@ -1,0 +1,58 @@
+# Інструкція для робота GitHub Actions: коли і як запускати тести.
+name: Tests
+
+# Коли запускати: при кожному завантаженні коду (push) і при кожному Pull Request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    # «Чистий комп'ютер» у хмарі, на якому все виконується.
+    runs-on: ubuntu-latest
+    # Якщо тести зависнуть — робот зупиниться сам через 30 хвилин.
+    timeout-minutes: 30
+
+    steps:
+      # 1. Забрати код проєкту з репозиторію.
+      - name: Забрати код
+        uses: actions/checkout@v4
+
+      # 2. Поставити Node.js (LTS — стабільна версія).
+      - name: Поставити Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # 3. Встановити залежності точно за package-lock.json.
+      - name: Встановити залежності
+        run: npm ci
+
+      # 4. Завантажити браузери разом із системними бібліотеками для Linux.
+      - name: Завантажити браузери
+        run: npx playwright install --with-deps chromium firefox
+
+      # 5. Запустити всі тести (UI + API).
+      - name: Запустити тести
+        run: npx playwright test
+
+      # 6. Зберегти «сирі» результати Allure як артефакт (файл, який можна завантажити).
+      #    if: always() — зберігати навіть якщо тести впали, інакше нема чого розбирати.
+      - name: Зберегти результати Allure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: allure-results/
+          retention-days: 14
+
+      # 7. Зберегти вбудований HTML-звіт Playwright.
+      - name: Зберегти звіт Playwright
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
