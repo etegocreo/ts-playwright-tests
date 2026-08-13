@@ -30,11 +30,17 @@ export default defineConfig({
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
+    baseURL: 'https://www.automationexercise.com',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+
+    /* Знімок екрана для кожного тесту — потрапляє і в звіт Playwright, і в Allure.
+       Щоб зберігати знімки лише для падінь, заміни на 'only-on-failure'. */
+    screenshot: 'on',
+
+    /* Відео для тестів, що впали. Для зелених тестів запис видаляється. */
+    video: 'retain-on-failure',
   },
 
   /* Configure projects for major browsers */
