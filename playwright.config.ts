@@ -34,6 +34,13 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+
+    /* Знімок екрана для кожного тесту — потрапляє і в звіт Playwright, і в Allure.
+       Щоб зберігати знімки лише для падінь, заміни на 'only-on-failure'. */
+    screenshot: 'on',
+
+    /* Відео для тестів, що впали. Для зелених тестів запис видаляється. */
+    video: 'retain-on-failure',
   },
 
   /* Configure projects for major browsers */
